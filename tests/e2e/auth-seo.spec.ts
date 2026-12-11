@@ -6,9 +6,9 @@ test("dashboard redirects guests to login and keeps the destination", async ({ p
   await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();
 });
 
-test("login offers Google as the only sign-in method", async ({ page }) => {
+test("login offers GitHub as the only sign-in method", async ({ page }) => {
   await page.goto("/auth/login");
-  await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Continue with GitHub" })).toBeVisible();
   await expect(page.getByLabel("Password")).toHaveCount(0);
 });
 

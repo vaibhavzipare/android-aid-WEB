@@ -23,7 +23,7 @@ export default function Page() {
 
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">Your account</h2>
-        <p>You sign in with Google. You are responsible for activity on your account and for keeping your Google account secure.</p>
+        <p>You sign in with GitHub. You are responsible for activity on your account and for keeping your GitHub account secure.</p>
       </section>
 
       <section className="space-y-2">

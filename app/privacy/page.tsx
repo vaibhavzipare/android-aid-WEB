@@ -22,7 +22,7 @@ export default function Page() {
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">Information we collect</h2>
         <ul className="list-disc space-y-1 pl-6">
-          <li><strong>Google account details.</strong> When you sign in with Google we receive your email address, name and profile picture. We never see your Google password.</li>
+          <li><strong>GitHub account details.</strong> When you sign in with GitHub we receive your email address, username and profile picture. We never see your GitHub password.</li>
           <li><strong>Error logs you submit.</strong> The text you paste into the diagnosis tool, and the diagnosis we generate from it.</li>
           <li><strong>Your activity.</strong> Saved fixes, &ldquo;worked / did not work&rdquo; feedback, and optional profile fields (username, experience level).</li>
           <li><strong>Basic technical data.</strong> Standard server logs such as IP address and request time, used for security and rate limiting.</li>
@@ -53,7 +53,8 @@ export default function Page() {
         <p>We rely on these providers to run the service, and they process data on our behalf:</p>
         <ul className="list-disc space-y-1 pl-6">
           <li><strong>Supabase</strong> for authentication and database storage.</li>
-          <li><strong>Google</strong> for Google Sign-In and the Gemini API.</li>
+          <li><strong>GitHub</strong> for GitHub sign-in.</li>
+          <li><strong>Google</strong> for the Gemini API.</li>
           <li><strong>Vercel</strong> for hosting.</li>
         </ul>
       </section>

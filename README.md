@@ -9,7 +9,7 @@ Android Aid uses a **hybrid diagnosis engine**: errors are first matched against
 - Landing page, diagnosis page and result page, with copy buttons on every code block and command
 - Error library with search, category and severity filters, and 30 seeded errors
 - Public, SEO-friendly error pages with metadata, Open Graph images, sitemap and structured data
-- Google-only sign-in (no passwords), diagnosis history, saved fixes, "Worked / Did not work" feedback, profile settings
+- GitHub-only sign-in (no passwords), diagnosis history, saved fixes, "Worked / Did not work" feedback, profile settings
 - Guests can diagnose without an account; saving, history and feedback need a login
 
 ## Tech stack
@@ -42,7 +42,7 @@ cp .env.example .env.local      # then fill in the values
 5. Get a free Gemini key at https://aistudio.google.com/apikey and set `GEMINI_API_KEY` (optional: without it, unknown errors get the safe fallback message).
 6. Start the app: `npm run dev` and open http://localhost:3000
 
-In Supabase **Authentication -> URL Configuration**, add `http://localhost:3000/auth/callback` as a redirect URL. Then enable the **Google** provider (see "Google sign-in setup" below).
+In Supabase **Authentication -> URL Configuration**, add `http://localhost:3000/auth/callback` as a redirect URL. Then enable the **GitHub** provider (see "GitHub sign-in setup" below).
 
 ### Environment variables
 
@@ -86,7 +86,7 @@ tests/unit, e2e      Vitest and Playwright tests
 3. Add environment variables (Production and Preview): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` (your final URL, e.g. `https://androidaid.vercel.app`), `GEMINI_API_KEY`, and optionally `GEMINI_MODEL`. Do **not** add the service-role key.
 4. Click **Deploy**.
 5. In Supabase **Authentication -> URL Configuration** set **Site URL** to your production URL and add `https://YOUR-DOMAIN/auth/callback` to the redirect URLs (add your preview domain pattern too if you test previews).
-6. Google login (required): enable the Google provider in Supabase and add the Supabase callback URL it shows to your Google Cloud OAuth client.
+6. GitHub login (required): enable the GitHub provider in Supabase and add the Supabase callback URL it shows to your GitHub OAuth App.
 7. After the first deploy, submit `https://YOUR-DOMAIN/sitemap.xml` in Google Search Console.
 
 ## Security and privacy notes
@@ -105,12 +105,12 @@ tests/unit, e2e      Vitest and Playwright tests
 - The seeded documentation links and example logs were written by hand; spot-check them before launch and add real logs as test cases over time.
 - Phase 1 only: no voting, comments, admin dashboard, plugin or CLI.
 
-## Google sign-in setup
+## GitHub sign-in setup
 
-Google is the only login method. Same button signs in existing users and creates accounts for new ones.
+GitHub is the only login method. The same button signs in existing users and creates accounts for new ones.
 
-1. [Google Cloud Console](https://console.cloud.google.com/apis/credentials) -> Create Credentials -> **OAuth client ID** -> Web application.
-2. Under **Authorized redirect URIs** add the callback URL shown in Supabase -> Authentication -> Providers -> Google (`https://YOUR-PROJECT.supabase.co/auth/v1/callback`).
-3. Copy the Client ID and Client Secret into Supabase -> Authentication -> Providers -> **Google** and enable it.
-4. In Supabase -> Authentication -> Providers, you can disable **Email** so password sign-up is impossible server-side too.
+1. GitHub -> Settings -> Developer settings -> OAuth Apps -> **New OAuth App**.
+2. **Homepage URL:** your site URL. **Authorization callback URL:** the callback shown in Supabase -> Authentication -> Providers -> GitHub (`https://YOUR-PROJECT.supabase.co/auth/v1/callback`).
+3. Generate a client secret, then paste the Client ID and Client Secret into Supabase -> Authentication -> Providers -> **GitHub** and enable it.
+4. Optionally disable the **Email** provider so password sign-up is impossible server-side too.
 5. Supabase -> Authentication -> URL Configuration: add `http://localhost:3000/auth/callback` and your production `/auth/callback` to the redirect URLs.
