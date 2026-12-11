@@ -12,6 +12,8 @@ export function SiteFooter() {
         <nav className="flex gap-5" aria-label="Footer">
           <Link href="/diagnose" className="hover:text-foreground">Diagnose</Link>
           <Link href="/errors" className="hover:text-foreground">Error library</Link>
+          <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
+          <Link href="/terms" className="hover:text-foreground">Terms</Link>
         </nav>
       </div>
     </footer>
