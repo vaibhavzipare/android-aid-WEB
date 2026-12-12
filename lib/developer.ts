@@ -5,5 +5,5 @@ export const DEVELOPER = {
   email: "vaibhavzipare@gmail.com",
   github: { handle: "vaibhavzipare", url: "https://github.com/vaibhavzipare" },
   linkedin: { label: "vaibhav-zipare", url: "https://www.linkedin.com/in/vaibhav-zipare-388006286/" },
-  instagram: { handle: "vaibhavzipare.07", url: "https://www.instagram.com/vaibhavzpare.07" },
+  instagram: { handle: "vaibhavzipare.07", url: "https://www.linkedin.com/in/vaibhav-zipare-388006286/" },
 } as const;
