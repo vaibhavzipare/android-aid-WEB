@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Github, Instagram, Linkedin, Mail } from "lucide-react";
+import { Instagram, Linkedin, Mail } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { DEVELOPER } from "@/lib/developer";
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 const CONTACTS = [
   { label: "LinkedIn", value: DEVELOPER.linkedin.label, href: DEVELOPER.linkedin.url, Icon: Linkedin },
   { label: "Instagram", value: `@${DEVELOPER.instagram.handle}`, href: DEVELOPER.instagram.url, Icon: Instagram },
-  { label: "GitHub", value: `@${DEVELOPER.github.handle}`, href: DEVELOPER.github.url, Icon: Github },
   { label: "Email", value: DEVELOPER.email, href: `mailto:${DEVELOPER.email}`, Icon: Mail },
 ] as const;
 
