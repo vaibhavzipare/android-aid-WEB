@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Loader2, ShieldCheck, Trash2, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -41,6 +41,14 @@ export function DiagnoseForm() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [input, setInput] = useState("");
   const [env, setEnv] = useState<EnvForm>(EMPTY_ENV);
+
+  // Text handed over from the homepage input box.
+  useEffect(() => {
+    try {
+      const pre = sessionStorage.getItem("aa:prefill");
+      if (pre) { setInput(pre.slice(0, MAX_CHARS)); sessionStorage.removeItem("aa:prefill"); }
+    } catch { /* storage unavailable */ }
+  }, []);
 
   const mutation = useMutation<DiagnoseResponse, Error, { input: string; environment: Environment }>({
     mutationFn: async (body) => {

@@ -3,49 +3,59 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light theme */
+  /* Light theme (Stitch redesign) */
   :root {
     --background: 0 0% 100%;
-    --foreground: 240 10% 4%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 4%;
-    --primary: 102 40% 30%;
+    --foreground: 216 17% 11%;
+    --card: 210 29% 97%;
+    --card-foreground: 216 17% 11%;
+    --primary: 152 100% 21%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 240 6% 10%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 40%;
-    --accent: 240 5% 94%;
-    --accent-foreground: 240 6% 10%;
-    --destructive: 0 72% 45%;
+    --primary-container: 134 100% 88%;
+    --on-primary-container: 145 100% 6%;
+    --secondary: 229 48% 95%;
+    --secondary-foreground: 216 17% 11%;
+    --muted: 210 29% 97%;
+    --muted-foreground: 224 6% 38%;
+    --accent: 229 48% 95%;
+    --accent-foreground: 216 17% 11%;
+    --destructive: 0 69% 42%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 6% 88%;
-    --input: 240 6% 88%;
-    --ring: 102 40% 30%;
+    --error-container: 9 100% 96%;
+    --on-error-container: 358 100% 13%;
+    --border: 210 18% 84%;
+    --input: 210 18% 84%;
+    --ring: 152 100% 21%;
     --radius: 0.75rem;
   }
-  /* Dark theme (default): zinc surfaces + Android green #3DDC84 */
+  /* Dark theme (default): GitHub-style neutrals + Android green #3DDC84 */
   .dark {
-    --background: 240 6% 6%;
-    --foreground: 240 5% 96%;
-    --card: 240 6% 9%;
-    --card-foreground: 240 5% 96%;
-    --primary: 102 43% 63%;
-    --primary-foreground: 240 10% 4%;
-    --secondary: 240 4% 16%;
-    --secondary-foreground: 240 5% 96%;
-    --muted: 240 4% 14%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 240 4% 18%;
-    --accent-foreground: 240 5% 96%;
-    --destructive: 0 63% 50%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 240 4% 18%;
-    --input: 240 4% 18%;
-    --ring: 102 43% 63%;
+    --background: 216 28% 7%;
+    --foreground: 210 67% 96%;
+    --card: 215 21% 11%;
+    --card-foreground: 210 67% 96%;
+    --primary: 147 69% 55%;
+    --primary-foreground: 145 100% 6%;
+    --primary-container: 145 46% 11%;
+    --on-primary-container: 144 99% 70%;
+    --secondary: 215 18% 13%;
+    --secondary-foreground: 210 67% 96%;
+    --muted: 215 21% 11%;
+    --muted-foreground: 212 9% 58%;
+    --accent: 215 18% 13%;
+    --accent-foreground: 210 67% 96%;
+    --destructive: 3 93% 63%;
+    --destructive-foreground: 216 28% 7%;
+    --error-container: 353 43% 12%;
+    --on-error-container: 6 100% 84%;
+    --border: 212 12% 21%;
+    --input: 212 12% 21%;
+    --ring: 147 69% 55%;
   }
   * { @apply border-border; }
   body { @apply bg-background text-foreground antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  h1, h2 { @apply tracking-tight; }
 }
 
 @layer components {

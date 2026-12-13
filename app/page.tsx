@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import {
+  ArrowRight, BadgeCheck, BookOpen, Check, CheckCircle2, ChevronDown, Copy, MonitorSmartphone, Smartphone, Sparkles, Terminal, TriangleAlert, ShieldCheck, Brain, ListChecks, Bot,
+} from "lucide-react";
 import { CategoryIcon } from "@/components/category-icon";
-import { ConfidenceMeter } from "@/components/confidence-meter";
-import { Check } from "lucide-react";
 import { FadeIn } from "@/components/fade-in";
-import { FloatingMascot } from "@/components/floating-mascot";
+import { HomeErrorInput } from "@/components/home-error-input";
 import { buttonVariants } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { SEED_CATEGORIES, SEED_ERRORS } from "@/lib/seed/errors";
 
 export const metadata: Metadata = {
@@ -16,9 +17,18 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { n: 1, title: "Paste your error", body: "Drop in Gradle output, Logcat lines, a stack trace or an ADB message. You can also upload a .log file." },
-  { n: 2, title: "We sanitize and match", body: "Paths, usernames and tokens are removed, then your error is matched against a curated, verified database." },
-  { n: 3, title: "Follow the fix", body: "Get numbered steps, copy-ready code and commands, and a checklist to confirm it worked." },
+  { icon: Terminal, title: "Paste your error", body: "Drop in Gradle output, Logcat lines, a stack trace or an ADB message. You can also upload a .log file." },
+  { icon: Brain, title: "Understand the problem", body: "Paths, usernames and tokens are sanitized, then your error is matched against a curated, verified database." },
+  { icon: ListChecks, title: "Apply the solution", body: "Follow numbered steps with copy-ready Gradle, Kotlin and Manifest snippets, and a checklist to confirm it worked." },
+];
+
+const WHY = [
+  { icon: Bot, title: "Android-specific troubleshooting", body: "Tailored to Gradle, AGP, Kotlin, Jetpack Compose and Android Studio, not generic web errors." },
+  { icon: ShieldCheck, title: "Verified error solutions", body: "Known build and runtime errors are matched against a curated, tested knowledge base first." },
+  { icon: Sparkles, title: "AI-assisted diagnosis", body: "When an error isn't in the library, AI analyzes your sanitized trace. The answer is always clearly labeled." },
+  { icon: BookOpen, title: "Clear explanations", body: "Learn why the build broke so you can prevent the same regression across modules." },
+  { icon: Copy, title: "Actionable code examples", body: "Copy-ready Kotlin DSL, Groovy, XML and ProGuard snippets, formatted cleanly." },
+  { icon: MonitorSmartphone, title: "Accessible from any device", body: "Open it in your browser beside Android Studio. No install, and no account needed to diagnose." },
 ];
 
 const FAQ = [
@@ -29,97 +39,245 @@ const FAQ = [
   { q: "What if my error is not in the library?", a: "You still get an AI-assisted diagnosis, or a list of what extra information to share, such as the full stack trace or your Gradle and Kotlin versions." },
 ];
 
+const wrap = "mx-auto max-w-[1200px] px-6";
+const section = "border-b py-16 md:py-24";
+
 export default function Home() {
-  const example = SEED_ERRORS.find((e) => e.slug === "duplicate-class")!;
   return (
     <main>
-      <section className="relative overflow-hidden">
+      {/* Hero */}
+      <section className={`relative overflow-hidden ${section}`}>
         <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
         <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-4 pb-16 pt-14 md:grid-cols-[1.1fr_0.9fr] md:pt-24">
-          <FadeIn>
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs text-muted-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden /> Free to use. No account needed.
+        <div className={`${wrap} relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12`}>
+          <FadeIn className="flex min-w-0 flex-col gap-6 lg:col-span-6">
+            <span className="inline-flex items-center gap-2 self-start rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden /> Built for Android Developers
             </span>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-              Paste your Android error. Get a clear <span className="text-primary">step-by-step fix.</span>
+            <h1 className="text-balance text-[32px] font-bold leading-[38px] tracking-[-0.6px] sm:text-[52px] sm:leading-[56px] sm:tracking-[-1.2px]">
+              Less debugging.<br />More building.
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Android Aid helps you understand Gradle, Logcat, dependency, manifest, and runtime errors faster.
+            <p className="max-w-prose text-pretty text-[17px] leading-[27px] text-muted-foreground">
+              Diagnose Android development errors, discover verified solutions, and get back to building what matters.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/diagnose" className={buttonVariants({ size: "lg" })}>Diagnose My Error</Link>
-              <Link href="/errors" className={buttonVariants({ size: "lg", variant: "outline" })}>Browse Common Errors</Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/diagnose" className={buttonVariants({ size: "lg" })}>Diagnose My Error <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link href="/errors" className={buttonVariants({ size: "lg", variant: "outline" })}>Explore Error Library</Link>
             </div>
-            <ul className="mt-8 space-y-2 text-sm text-muted-foreground">
-              {[`${SEED_ERRORS.length} verified fixes for common errors`, "Logs are sanitized before analysis", "Works without creating an account"].map((t) => (
-                <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" aria-hidden />{t}</li>
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-3 text-xs font-medium text-muted-foreground">
+              {["Free to use", "No account required", "Developer-focused", `${SEED_ERRORS.length} verified fixes`].map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-primary" aria-hidden />{t}</li>
               ))}
             </ul>
           </FadeIn>
-          <FloatingMascot />
+
+          <FadeIn delay={0.1} className="min-w-0 lg:col-span-6">
+            <div className="overflow-hidden rounded-xl border bg-card">
+              <div className="flex items-center justify-between border-b bg-background px-4 py-2.5">
+                <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+                  <Terminal className="h-4 w-4 text-destructive" aria-hidden /> build-output.log → diagnosis
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-container px-2.5 py-0.5 text-xs font-semibold text-primary-container-foreground">
+                  <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> Verified Solution
+                </span>
+              </div>
+              <div className="flex flex-col gap-4 p-6">
+                <div className="rounded-md border border-destructive/40 bg-background p-3">
+                  <div className="mb-1.5 flex items-center justify-between text-xs">
+                    <span className="inline-flex items-center gap-1 font-semibold text-destructive"><TriangleAlert className="h-3.5 w-3.5" aria-hidden /> Detected Error</span>
+                    <span className="font-mono text-muted-foreground">Gradle :app</span>
+                  </div>
+                  <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs"><code>{"Execution failed for task ':app:checkDebugDuplicateClasses'.\n> Duplicate class kotlin.collections.jdk8.CollectionsJDK8Kt"}</code></pre>
+                </div>
+                <div className="rounded-md border bg-background p-3">
+                  <div className="mb-1 text-xs font-semibold text-muted-foreground">Root Cause</div>
+                  <p className="text-[13px] leading-5">
+                    <code className="font-mono text-xs">kotlin-stdlib:1.8.0</code> already includes <code className="font-mono text-xs">jdk8</code> extensions, colliding with transitive <code className="font-mono text-xs">kotlin-stdlib-jdk8:1.6.21</code>.
+                  </p>
+                </div>
+                <div className="rounded-md border border-primary/40 bg-background p-3">
+                  <div className="mb-1.5 flex items-center justify-between text-xs">
+                    <span className="inline-flex items-center gap-1 font-semibold text-primary"><Check className="h-3.5 w-3.5" aria-hidden /> Code Correction (build.gradle.kts)</span>
+                    <span className="font-mono text-muted-foreground">Copy</span>
+                  </div>
+                  <pre className="overflow-x-auto font-mono text-xs"><code>{'dependencies {\n  implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))\n}'}</code></pre>
+                </div>
+                <div className="flex items-center justify-between border-t pt-3">
+                  <span className="flex items-center gap-2.5 text-[13px] text-muted-foreground">
+                    <Image src="/brand/logo-sm.png" alt="" width={24} height={24} className="h-6 w-6" />
+                    Suggested solution verified for AGP 8.x &amp; Kotlin 1.8+
+                  </span>
+                  <span className="font-mono text-xs tabular-nums text-primary">96% match</span>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
         </div>
       </section>
 
-      <section aria-labelledby="how-h" className="mx-auto max-w-5xl px-4 py-12">
-        <h2 id="how-h" className="mb-8 text-center text-2xl font-bold">How it works</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <FadeIn key={s.n} delay={i * 0.08}>
-              <Card className="h-full p-6">
-                <span className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{s.n}</span>
-                <h3 className="mb-1.5 font-semibold">{s.title}</h3>
-                <p className="text-sm text-muted-foreground">{s.body}</p>
-              </Card>
-            </FadeIn>
-          ))}
+      {/* Input */}
+      <section aria-labelledby="try-h" className={`${section} bg-card/50`}>
+        <div className="mx-auto max-w-[960px] px-6">
+          <div className="mb-6">
+            <h2 id="try-h" className="text-2xl font-bold md:text-4xl">Paste an error. Get a fix.</h2>
+            <p className="mt-1 text-[15px] text-muted-foreground">Drop in Gradle output, Logcat stack traces, or ADB errors. Paths and tokens are sanitized before analysis.</p>
+          </div>
+          <HomeErrorInput />
         </div>
       </section>
 
-      <section aria-labelledby="cat-h" className="mx-auto max-w-5xl px-4 py-12">
-        <h2 id="cat-h" className="mb-8 text-center text-2xl font-bold">Supported error categories</h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SEED_CATEGORIES.map((c) => (
-            <li key={c.slug}>
-              <Link href={`/errors?category=${c.slug}`} className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <Card className="flex h-full gap-4 p-5 transition group-hover:-translate-y-0.5 group-hover:border-primary/50">
-                  <CategoryIcon name={c.icon} className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                  <div><h3 className="font-semibold">{c.name}</h3><p className="text-sm text-muted-foreground">{c.description}</p></div>
-                </Card>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="ex-h" className="mx-auto max-w-5xl px-4 py-12">
-        <h2 id="ex-h" className="mb-8 text-center text-2xl font-bold">From a confusing log to a clear fix</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card className="p-5">
-            <p className="mb-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">Before: what you paste</p>
-            <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 font-mono text-xs leading-relaxed">{example.example}</pre>
-          </Card>
-          <Card className="space-y-3 border-primary/40 p-5">
-            <p className="text-xs font-medium uppercase tracking-wide text-primary">After: what you get (example)</p>
-            <h3 className="text-lg font-semibold">{example.title}</h3>
-            <ConfidenceMeter score={0.96} />
-            <p className="text-sm text-muted-foreground">{example.cause}</p>
-            <ol className="list-decimal space-y-1 pl-5 text-sm">{example.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
-          </Card>
+      {/* How it works */}
+      <section aria-labelledby="how-h" className={section}>
+        <div className={wrap}>
+          <div className="mb-10">
+            <h2 id="how-h" className="text-2xl font-bold md:text-4xl">How it works</h2>
+            <p className="mt-1 text-[15px] text-muted-foreground">Three steps from raw stack trace to a working build.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <FadeIn key={s.title} delay={i * 0.08}>
+                <div className="flex h-full flex-col gap-4 rounded-lg border bg-card p-6">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[13px] tabular-nums text-primary">0{i + 1}</span>
+                    <s.icon className="h-[22px] w-[22px] text-primary" aria-hidden />
+                  </div>
+                  <div>
+                    <h3 className="mb-1.5 text-[17px] font-semibold">{s.title}</h3>
+                    <p className="text-[13px] leading-5 text-muted-foreground">{s.body}</p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="faq-h" className="mx-auto max-w-3xl px-4 py-12">
-        <h2 id="faq-h" className="mb-6 text-center text-2xl font-bold">Frequently asked questions</h2>
-        <div className="space-y-3">
-          {FAQ.map((f) => (
-            <details key={f.q} className="group rounded-xl border bg-card p-4">
-              <summary className="cursor-pointer font-medium">{f.q}</summary>
-              <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
-            </details>
-          ))}
+      {/* Categories */}
+      <section aria-labelledby="cat-h" className={section}>
+        <div className={wrap}>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 id="cat-h" className="text-2xl font-bold md:text-4xl">Supported error categories</h2>
+              <p className="mt-1 text-[15px] text-muted-foreground">Focused coverage across the Android build, runtime and tooling stack.</p>
+            </div>
+            <Link href="/errors" className="text-sm font-medium text-primary hover:underline">Browse all categories →</Link>
+          </div>
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SEED_CATEGORIES.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={`/errors?category=${c.slug}`}
+                  className="group flex h-full flex-col gap-2 rounded-lg border bg-card p-6 transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <CategoryIcon name={c.icon} className="h-5 w-5 text-primary" />
+                  <h3 className="text-[17px] font-semibold">{c.name}</h3>
+                  <p className="text-[13px] leading-5 text-muted-foreground">{c.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="mt-10 text-center"><Link href="/diagnose" className={buttonVariants({ size: "lg" })}>Diagnose My Error</Link></div>
+      </section>
+
+      {/* Before / after */}
+      <section aria-labelledby="ex-h" className={section}>
+        <div className={wrap}>
+          <div className="mb-10">
+            <h2 id="ex-h" className="text-2xl font-bold md:text-4xl">From a confusing log to a clear fix</h2>
+            <p className="mt-1 text-[15px] text-muted-foreground">Turn noisy Android Studio output into structured root causes and copy-ready steps.</p>
+          </div>
+          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+            <div className="flex flex-col overflow-hidden rounded-xl border border-destructive/40 bg-card">
+              <div className="flex items-center justify-between border-b bg-error-container px-4 py-3 text-xs font-semibold text-error-container-foreground">
+                <span className="inline-flex items-center gap-1.5"><TriangleAlert className="h-4 w-4" aria-hidden /> Before: raw Android Studio error</span>
+                <span className="font-mono font-normal">stderr</span>
+              </div>
+              <pre className="flex-1 overflow-x-auto whitespace-pre-wrap break-words p-6 font-mono text-xs leading-[18px]"><code>{"FAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':app:processDebugMainManifest'.\n> Manifest merger failed : android:exported needs to be explicitly specified for element <activity#com.example.MainActivity>. Apps targeting Android 12 and higher are required to specify an explicit value for `android:exported` when the corresponding component has an intent filter defined.\n\n* Try:\n> Run with --stacktrace option to get the stack trace."}</code></pre>
+            </div>
+            <div className="flex flex-col overflow-hidden rounded-xl border border-primary/40 bg-card">
+              <div className="flex items-center justify-between border-b bg-primary-container px-4 py-3 text-xs font-semibold text-primary-container-foreground">
+                <span className="inline-flex items-center gap-1.5"><BadgeCheck className="h-4 w-4" aria-hidden /> After: structured Android Aid fix</span>
+                <span className="font-mono font-normal">Android 12+ (API 31)</span>
+              </div>
+              <div className="flex flex-1 flex-col gap-4 p-6">
+                <div>
+                  <h3 className="text-[17px] font-semibold">Missing android:exported on MainActivity</h3>
+                  <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
+                    Launcher activities with an <code className="font-mono text-xs">&lt;intent-filter&gt;</code> must declare <code className="font-mono text-xs">android:exported=&quot;true&quot;</code> when targeting API 31+.
+                  </p>
+                </div>
+                <pre className="overflow-x-auto rounded-md border bg-background p-3 font-mono text-xs"><code>{'<activity\n    android:name=".MainActivity"\n    android:exported="true">\n  <intent-filter>...</intent-filter>\n</activity>'}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why */}
+      <section aria-labelledby="why-h" className={section}>
+        <div className={wrap}>
+          <h2 id="why-h" className="mb-10 text-2xl font-bold md:text-4xl">Why Android Aid?</h2>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {WHY.map((w) => (
+              <div key={w.title} className="flex flex-col gap-2">
+                <w.icon className="h-[22px] w-[22px] text-primary" aria-hidden />
+                <h3 className="text-[17px] font-semibold">{w.title}</h3>
+                <p className="text-[13px] leading-5 text-muted-foreground">{w.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Product evolution */}
+      <section aria-labelledby="evo-h" className={section}>
+        <div className={`${wrap} grid grid-cols-1 items-center gap-10 lg:grid-cols-12`}>
+          <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
+            <span className="text-xs font-semibold text-primary">Product Evolution</span>
+            <h2 id="evo-h" className="text-balance text-2xl font-bold md:text-4xl">Same purpose. Reimagined for the web.</h2>
+            <p className="text-pretty text-[15px] leading-6 text-muted-foreground">
+              Android Aid started as a native Android application to help developers look up common build issues on the go. Bringing it to the web puts it right next to your IDE, making pasting logs, reading stack traces and copying fixes effortless.
+            </p>
+            <Link href="/developer" className="inline-flex items-center gap-1 text-sm font-medium">Read the story <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          </div>
+          <div className="flex min-w-0 items-end gap-4 lg:col-span-7">
+            <div className="hidden w-44 shrink-0 flex-col gap-2 rounded-lg border bg-card p-3 sm:flex">
+              <div className="flex items-center justify-between border-b pb-2 text-xs font-semibold text-muted-foreground">
+                v1 Android App <Smartphone className="h-4 w-4" aria-hidden />
+              </div>
+              {[["Error Lookup", "Offline reference"], ["Quick Steps", "Pocket checklist"]].map(([a, b]) => (
+                <div key={a} className="rounded-md border bg-background p-2"><div className="text-xs font-semibold">{a}</div><div className="mt-0.5 text-[13px] text-muted-foreground">{b}</div></div>
+              ))}
+            </div>
+            <ArrowRight className="mb-16 hidden h-6 w-6 shrink-0 text-primary sm:block" aria-hidden />
+            <div className="flex flex-1 flex-col gap-3 rounded-lg border border-primary/40 bg-card p-4">
+              <div className="flex items-center justify-between border-b pb-2 text-xs"><span className="font-semibold text-primary">v2 Web Platform</span><span className="font-mono text-muted-foreground">android-aid-web</span></div>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="rounded-md border bg-background p-3"><div className="text-xs font-semibold text-muted-foreground">Log Input</div><div className="mt-1 font-mono text-xs">Paste &amp; sanitize</div></div>
+                <div className="rounded-md border bg-background p-3"><div className="text-xs font-semibold text-primary">Instant Fix</div><div className="mt-1 font-mono text-xs">Copy-ready code</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section aria-labelledby="faq-h" className="py-16 md:py-24">
+        <div className="mx-auto max-w-[800px] px-6">
+          <h2 id="faq-h" className="mb-10 text-2xl font-bold md:text-4xl">Frequently asked questions</h2>
+          <div className="divide-y rounded-lg border bg-card">
+            {FAQ.map((f, i) => (
+              <details key={f.q} className="group p-4" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
+                  <span>{f.q}</span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <p className="pt-2 text-[15px] leading-6 text-muted-foreground">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-12 text-center"><Link href="/diagnose" className={buttonVariants({ size: "lg" })}>Diagnose My Error <ArrowRight className="h-4 w-4" aria-hidden /></Link></div>
+        </div>
       </section>
     </main>
   );
